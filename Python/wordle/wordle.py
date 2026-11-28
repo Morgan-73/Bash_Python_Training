@@ -62,7 +62,8 @@ while continuer:
 
     bouton_resultat = True  # on rallume la boucle qui contient l'évaluation du résultat
     word = mot()
-    print(word)
+
+    # print(word)
     time.sleep(1)
     print(f"Le mot contient {len(word)} lettres")
 
