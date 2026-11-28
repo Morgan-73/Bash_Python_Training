@@ -1,3 +1,4 @@
+from os import write
 import random
 import re
 import time
@@ -55,8 +56,13 @@ def evaluer(guess, word):
 
 # boucle pour le script entier pour pouvoir recommencer depuis le début
 while continuer:
+    # écrit titre dans fichier historique
+    with open("./assets/historique.txt", "w") as f:
+        f.write("Historique de la partie :\n")
+
     bouton_resultat = True  # on rallume la boucle qui contient l'évaluation du résultat
     word = mot()
+    print(word)
     time.sleep(1)
     print(f"Le mot contient {len(word)} lettres")
 
@@ -79,6 +85,9 @@ while continuer:
         while True:
             guess_complet = evaluer(guess, word)
             print(guess_complet)
+
+            with open("./assets/historique.txt", "a") as f:
+                f.write(f"{guess.upper()}\n{guess_complet}\n")
             # vérifie si la proposition est bonne
             if guess == word:
                 time.sleep(1)
@@ -90,6 +99,12 @@ while continuer:
 
     print("Bravo vous avez trouvé le mot !")
 
+    time.sleep(1)
+
+    # lire l'historique de la partie puis le print
+    with open("./assets/historique.txt") as f:
+        historique = f.read()
+    print(historique)
     # boucle pour checker si input pour question "rejouer" est correct
     while True:
         time.sleep(1)
